@@ -1,74 +1,244 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rifa Solidaria 🐱</title>
+<title>Rifa Solidaria por Reina 🐱💗</title>
+<meta name="description" content="Rifa solidaria para costear el tratamiento veterinario de Reina. ¡Participa y ayúdala a ponerse mejor!">
+<meta property="og:title" content="Rifa Solidaria por Reina 🐱💗">
+<meta property="og:description" content="Cada número ayuda a pagar el tratamiento veterinario de Reina. ¡Participa y gana Aguardiente Amarillo + set de 6 copas!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fde4ee;--card:#fff;--ink:#1b2a5c;--pink:#e83e8c;--ok:#22a06b;--wait:#f5a623;--free:#fff8e6;--line:#f0c7d8;--mut:#6b7494}
+:root{
+  --bg:#fff0f6;--bg2:#ffe0ee;--card:#fff;--ink:#2a2350;--mut:#7a7399;
+  --pink:#ec4899;--pink2:#ff8cc0;--rose:#be185d;--ok:#16a870;--wait:#f5a524;
+  --free:#fffaf0;--line:#f6cfe2;--shadow:0 10px 30px rgba(236,72,153,.15);
+}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px}
-.w{max-width:620px;margin:auto}
-h1{margin:6px 0 2px;font-size:clamp(28px,8vw,42px);text-align:center;line-height:1.05}h1 span{color:var(--pink)}
-.sub{text-align:center;margin:0 0 14px;color:var(--mut);font-weight:600}
-.card{background:var(--card);border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.prize{display:flex;gap:10px;align-items:center;font-weight:700}.prize b{color:var(--pink)}.big{font-size:34px}
-.bar{height:22px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),#ff9ac6);width:0;transition:width .6s}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Fredoka",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);padding:0 14px 40px;min-height:100vh;
+  background:radial-gradient(1200px 500px at 50% -100px,#ffd0e5 0%,transparent 70%),linear-gradient(180deg,var(--bg),var(--bg2));
+  overflow-x:hidden;
+}
+.w{max-width:640px;margin:auto;position:relative;z-index:1}
+
+/* patitas flotando */
+.fl{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fl span{position:absolute;bottom:-40px;font-size:22px;opacity:.18;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg)}}
+
+/* HERO */
+.hero{text-align:center;padding:22px 0 6px}
+.badge{display:inline-block;background:#fff;color:var(--rose);font-weight:600;font-size:13px;padding:6px 14px;border-radius:99px;box-shadow:var(--shadow);letter-spacing:.3px}
+h1{margin:12px 0 4px;font-size:clamp(34px,10vw,54px);line-height:1;font-weight:700}
+h1 span{background:linear-gradient(90deg,var(--pink),#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:6px auto 0;max-width:460px;color:var(--mut);font-weight:500;font-size:17px}
+.cat{width:150px;height:auto;margin:6px auto 0;display:block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.eye{transform-origin:center;transform-box:fill-box;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.cta{display:inline-block;margin-top:14px;background:linear-gradient(90deg,var(--pink),#a855f7);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:14px 28px;border-radius:99px;box-shadow:0 8px 20px rgba(236,72,153,.35);transition:transform .15s}
+.cta:active{transform:scale(.96)}
+
+/* tarjetas */
+.card{background:var(--card);border-radius:24px;padding:18px;margin-top:16px;box-shadow:var(--shadow);border:1px solid #fff}
+.card h2{margin:0 0 4px;font-size:22px;font-weight:700}
+.card h2 em{font-style:normal;color:var(--pink)}
+.lead{margin:0 0 10px;color:var(--mut);font-size:15px;line-height:1.45}
+
+/* historia */
+.story{display:flex;gap:14px;align-items:flex-start}
+.story .av{flex:none;width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#ffd1e6,#e9d5ff);display:grid;place-items:center;font-size:40px;border:3px solid #fff;box-shadow:var(--shadow);overflow:hidden}
+.story .av img{width:100%;height:100%;object-fit:cover}
+.story p{margin:0 0 8px;line-height:1.5;font-size:15.5px}
+.heart{color:var(--pink)}
+
+/* pasos */
+.steps{display:grid;gap:10px;margin-top:10px}
+.step{display:flex;gap:12px;align-items:center;background:var(--free);border-radius:18px;padding:12px}
+.step i{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#a855f7);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;font-size:18px}
+.step b{display:block;font-size:16px}.step small{color:var(--mut);font-size:14px;line-height:1.3;display:block}
+
+/* premio */
+.prize{background:linear-gradient(135deg,#fff4d6,#ffe1ef);text-align:center}
+.prize .tro{font-size:56px;line-height:1;animation:bob 2.6s ease-in-out infinite}
+.prize h2{margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.chip{background:#fff;border-radius:99px;padding:7px 14px;font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+
+/* progreso */
 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.st div{background:var(--free);border-radius:14px;padding:8px 4px}.st b{display:block;font-size:24px}.st small{color:var(--mut);font-weight:600}
-.leg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:13px;font-weight:600;margin:6px 0 10px}
+.st div{background:var(--free);border-radius:16px;padding:10px 4px}
+.st b{display:block;font-size:28px;line-height:1.1}.st small{color:var(--mut);font-weight:500;font-size:13px}
+.bar{position:relative;height:26px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--pink2));border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1);position:relative}
+.bar i:after{content:"🐾";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:15px}
+.pct{text-align:center;font-weight:700;font-size:15px}
+.msg{text-align:center;color:var(--mut);font-size:14px;margin-top:2px}
+.money{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-weight:600;font-size:14px}
+.money div{flex:1;border-radius:14px;padding:9px;text-align:center}
+.money .a{background:#e3f8ee;color:#0d7a51}.money .b{background:#fff1d6;color:#9a6200}
+.money small{display:block;font-weight:500;opacity:.85}
+
+/* tablero */
+.tools{display:flex;gap:8px;margin:8px 0 6px}
+.tl{flex:1;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:10px 8px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.tl.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.leg{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:13px;font-weight:500;margin:8px 0 12px;color:var(--mut)}
 .leg span:before{content:"";display:inline-block;width:14px;height:14px;border-radius:5px;margin-right:5px;vertical-align:-2px;border:2px solid var(--line);background:var(--free)}
 .leg .a:before{background:var(--wait);border-color:var(--wait)}.leg .p:before{background:var(--ok);border-color:var(--ok)}.leg .s:before{background:var(--pink);border-color:var(--pink)}
 .g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 @media(min-width:480px){.g{grid-template-columns:repeat(10,1fr);gap:6px}}
-.n{aspect-ratio:1;border:2px solid var(--line);background:var(--free);color:var(--ink);border-radius:12px;font-size:19px;font-weight:800;cursor:pointer;padding:0;font-family:inherit;-webkit-tap-highlight-color:transparent}
-@media(max-width:479px){.n{font-size:20px}}
-@media(min-width:480px){.n{font-size:15px;border-radius:9px}}
-.n:active{transform:scale(.93)}
+.n{aspect-ratio:1;border:2px solid var(--line);background:var(--free);color:var(--ink);border-radius:13px;font-family:inherit;font-size:20px;font-weight:600;cursor:pointer;padding:0;transition:transform .12s,background .2s;-webkit-tap-highlight-color:transparent}
+@media(min-width:480px){.n{font-size:15px;border-radius:10px}.n:hover:not(.r):not(.p){transform:translateY(-2px);border-color:var(--pink2)}}
+.n:active{transform:scale(.92)}
 .n.r{background:var(--wait);border-color:var(--wait);color:#fff;cursor:default}
 .n.p{background:var(--ok);border-color:var(--ok);color:#fff;cursor:default}
-.n.s{background:var(--pink);border-color:var(--pink);color:#fff;transform:scale(1.06)}
+.n.s{background:var(--pink);border-color:var(--pink);color:#fff;transform:scale(1.07);box-shadow:0 4px 12px rgba(236,72,153,.4);animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.2)}}
+.hide .n.r,.hide .n.p{visibility:hidden}
 .adm .n{cursor:pointer}
-.bt{width:100%;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:800;color:#fff;background:#25d366;cursor:pointer;font-family:inherit;margin-top:8px}
-.bt:disabled{opacity:.45;cursor:not-allowed}.bt.o{background:var(--pink)}.bt.g2{background:var(--mut)}.bt.rd{background:#d64545}.bt.ok{background:var(--ok)}
-input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:17px;margin:8px 0;font-family:inherit}
-.sel{text-align:center;font-weight:700;margin-bottom:8px;min-height:24px}
-.tip{font-size:13px;color:var(--mut);text-align:center;margin:8px 0 0}
-.err{display:none;background:#d64545;color:#fff;border-radius:14px;padding:8px 12px;margin-bottom:12px;font-weight:700;text-align:center;font-size:14px}
-.ow{display:none;background:var(--ok);color:#fff;border-radius:14px;padding:8px 12px;margin-bottom:12px;font-weight:700;text-align:center}
+
+/* compra */
+.sel{text-align:center;font-weight:600;font-size:17px;margin-bottom:6px;min-height:26px}
+.sel b{color:var(--pink)}
+.bt{width:100%;border:0;border-radius:18px;padding:16px;font-size:18px;font-weight:700;color:#fff;background:#25d366;cursor:pointer;font-family:inherit;margin-top:8px;box-shadow:0 6px 16px rgba(37,211,102,.3)}
+.bt:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.bt.o{background:var(--pink);box-shadow:none}.bt.g2{background:var(--mut);box-shadow:none}.bt.rd{background:#d64545;box-shadow:none}.bt.ok{background:var(--ok);box-shadow:none}
+input{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:17px;margin:8px 0;font-family:inherit}
+input:focus{outline:none;border-color:var(--pink)}
+.tip{font-size:13px;color:var(--mut);text-align:center;margin:10px 0 0;line-height:1.4}
+
+/* faq */
+details{border-radius:16px;background:var(--free);padding:12px 14px;margin-top:8px}
+summary{font-weight:600;cursor:pointer;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--pink);font-weight:700}
+details[open] summary:after{content:"－"}
+details p{margin:8px 0 0;color:var(--mut);font-size:14.5px;line-height:1.5}
+
+/* avisos */
+.err{display:none;background:#d64545;color:#fff;border-radius:16px;padding:10px 14px;margin-top:12px;font-weight:600;text-align:center;font-size:14px}
+.ow{display:none;background:var(--ok);color:#fff;border-radius:16px;padding:10px 14px;margin-top:12px;font-weight:600;text-align:center}
 .adm .ow{display:block}
-.m{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
-.m.on{display:flex}.m>div{background:var(--card);border-radius:20px;padding:18px;width:100%;max-width:380px;max-height:90vh;overflow:auto}
+.share{background:#fff;color:var(--rose);border:2px solid var(--pink2);box-shadow:none;margin-top:12px}
+.list{font-size:14px;margin-top:8px}
+.list div{padding:5px 0;border-bottom:1px solid var(--line)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:22px;line-height:1.5}
+.lk{display:inline-block;margin-top:6px;color:var(--mut);cursor:pointer;text-decoration:underline;font-size:12.5px}
+
+/* modal y toast */
+.m{position:fixed;inset:0;background:rgba(42,35,80,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.m.on{display:flex}.m>div{background:#fff;border-radius:24px;padding:20px;width:100%;max-width:380px;max-height:90vh;overflow:auto}
 .m h2{margin:0 0 6px}
-.lk{display:block;text-align:center;margin-top:12px;color:var(--mut);font-size:13px;cursor:pointer;text-decoration:underline}
-.list{font-size:14px;margin-top:6px}
-.list div{padding:3px 0;border-bottom:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-weight:600;z-index:60;transition:transform .35s;max-width:90vw;text-align:center;font-size:15px}
+.toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
+<div class="fl" id="fl" aria-hidden="true"></div>
 <div class="w" id="root">
-<h1>RIFA <span>SOLIDARIA</span> 🐾</h1>
-<p class="sub">Ayúdanos a cuidar a nuestra gatita 💗</p>
+
+<header class="hero">
+  <span class="badge">💗 RIFA SOLIDARIA</span>
+  <svg class="cat" viewBox="0 0 160 150" role="img" aria-label="Dibujo de una gatita con lazo rosado">
+    <path d="M30 62 L36 12 L74 40 Z" fill="#ffc9df" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M130 62 L124 12 L86 40 Z" fill="#ffc9df" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M40 54 L42 26 L62 41 Z" fill="#ff8cc0"/><path d="M120 54 L118 26 L98 41 Z" fill="#ff8cc0"/>
+    <ellipse cx="80" cy="88" rx="58" ry="50" fill="#fff" stroke="#2a2350" stroke-width="4"/>
+    <circle cx="56" cy="86" r="7" fill="#2a2350" class="eye"/><circle cx="104" cy="86" r="7" fill="#2a2350" class="eye"/>
+    <circle cx="58.5" cy="83.5" r="2.2" fill="#fff"/><circle cx="106.5" cy="83.5" r="2.2" fill="#fff"/>
+    <ellipse cx="42" cy="102" rx="9" ry="6" fill="#ffb3d3" opacity=".8"/><ellipse cx="118" cy="102" rx="9" ry="6" fill="#ffb3d3" opacity=".8"/>
+    <path d="M74 98 Q80 104 86 98 Z" fill="#ec4899" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M80 104 Q80 112 72 113 M80 104 Q80 112 88 113" fill="none" stroke="#2a2350" stroke-width="3" stroke-linecap="round"/>
+    <path d="M30 96 L10 92 M30 104 L10 108 M130 96 L150 92 M130 104 L150 108" stroke="#2a2350" stroke-width="3" stroke-linecap="round"/>
+    <path d="M80 138 L58 126 L58 148 Z M80 138 L102 126 L102 148 Z" fill="#ec4899" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="80" cy="138" r="7" fill="#be185d" stroke="#2a2350" stroke-width="3"/>
+  </svg>
+  <h1>Ayuda a <span>Reina</span> 🐾</h1>
+  <p class="sub">Con tu número ayudas a pagar el tratamiento veterinario de nuestra gatita para que se ponga mejor. ¡Y además puedes ganar un premio!</p>
+  <a class="cta" href="#tablero">Elegir mi número 🎟️</a>
+</header>
+
 <div class="err" id="er">No se pudo conectar. Revisa tu internet y recarga la página.</div>
 <div class="ow">👑 Modo organizadora: toca un número para separarlo, marcarlo pagado o liberarlo</div>
-<div class="card prize"><span class="big">🏆</span><div>Premio: 1 botella de <b>Aguardiente Amarillo</b> + set de 6 copas personalizadas<br><small style="color:var(--mut)">100 números (00 al 99) · $5.000 cada uno</small></div></div>
-<div class="card">
-<div class="st"><div><b id="cP">0</b><small>Pagados ✅</small></div><div><b id="cR">0</b><small>Separados ⏳</small></div><div><b id="cL">100</b><small>Libres 🎟️</small></div></div>
-<div class="bar"><i id="pb"></i></div>
-<div style="text-align:center;font-weight:800" id="money"></div>
+
+<section class="card">
+  <h2>Conoce a <em>Reina</em> 👑</h2>
+  <div class="story">
+    <div class="av" id="av">🐱</div>
+    <div>
+      <p>Reina es parte de nuestra familia y necesita atención veterinaria para recuperarse. El tratamiento tiene costos que queremos cubrir entre todos.</p>
+      <p>Esta rifa existe <b>solo para eso</b>: reunir lo necesario para sus cuidados. Cada número, sin importar cuántos compres, es un empujoncito para ella <span class="heart">💗</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>¿Cómo participar? <em>Es facilísimo</em></h2>
+  <div class="steps">
+    <div class="step"><i>1</i><div><b>Toca tus números</b><small>Elige los que quieras del 00 al 99 (los libres son los claritos).</small></div></div>
+    <div class="step"><i>2</i><div><b>Sepáralos por WhatsApp</b><small>Escribe tu nombre y pulsa el botón verde: el mensaje sale listo.</small></div></div>
+    <div class="step"><i>3</i><div><b>Paga y listo</b><small>Cuando confirmemos tu pago, tu número se pone en verde ✅ aquí mismo.</small></div></div>
+  </div>
+</section>
+
+<section class="card prize">
+  <div class="tro">🏆</div>
+  <h2>El premio</h2>
+  <p class="lead" style="margin:0">1 botella de <b>Aguardiente Amarillo</b> + set de <b>6 copas personalizadas</b></p>
+  <div class="chips"><span class="chip">🎟️ 100 números</span><span class="chip">💵 $5.000 c/u</span><span class="chip" id="chipDraw">📅 Sorteo: por anunciar</span></div>
+</section>
+
+<section class="card">
+  <h2>Así vamos <em>💪</em></h2>
+  <div class="st"><div><b id="cP">0</b><small>Pagados ✅</small></div><div><b id="cR">0</b><small>Separados ⏳</small></div><div><b id="cL">100</b><small>Libres 🎟️</small></div></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="pct" id="pct">0% de la meta</div>
+  <div class="msg" id="msg"></div>
+  <div class="money"><div class="a"><small>Recaudado</small><span id="mP">$0</span></div><div class="b"><small>Por cobrar</small><span id="mR">$0</span></div></div>
+</section>
+
+<section class="card" id="tablero">
+  <h2>Elige tu <em>número de la suerte</em> 🍀</h2>
+  <p class="lead">Toca un número para elegirlo. Vuelve a tocarlo si te arrepientes.</p>
+  <div class="tools">
+    <button class="tl" id="rnd" type="button">🎲 Sorpréndeme</button>
+    <button class="tl" id="onlyFree" type="button">👀 Solo libres</button>
+  </div>
+  <div class="leg"><span>Libre</span><span class="s">Tu elección</span><span class="a">Separado</span><span class="p">Pagado</span></div>
+  <div class="g" id="app"></div>
+</section>
+
+<section class="card" id="buy">
+  <div class="sel" id="sel">👆 Toca los números que quieras</div>
+  <input id="nm" placeholder="Tu nombre" autocomplete="name" maxlength="40">
+  <button class="bt" id="wa" type="button" disabled>Separar por WhatsApp 💬</button>
+  <p class="tip">Se abre WhatsApp con tu mensaje listo. Tu número queda separado cuando la organizadora lo confirme, y en verde cuando se confirme tu pago.</p>
+</section>
+
+<section class="card" id="lc" style="display:none"><b>Lista (solo organizadora)</b>
+  <div class="list" id="ls"></div>
+  <button class="bt g2" id="cp" type="button">📋 Copiar lista</button>
+</section>
+
+<section class="card">
+  <h2>Preguntas <em>frecuentes</em></h2>
+  <details><summary>¿A dónde va el dinero?</summary><p>Todo lo recaudado se destina a los gastos veterinarios y cuidados de Reina.</p></details>
+  <details><summary>¿Cómo pago?</summary><p>Al separar tus números por WhatsApp te indicamos las formas de pago. Cuando se confirme, tu número cambia a verde.</p></details>
+  <details><summary>¿Cómo se elige al ganador?</summary><p id="ruleTxt"></p></details>
+  <details><summary>¿Puedo comprar varios números?</summary><p>¡Claro! Entre más números, más ayudas a Reina y más chances tienes. 🍀</p></details>
+  <details><summary>Elegí un número y dice que ya no está</summary><p>Alguien lo separó justo antes que tú. Elige otro: la página se actualiza sola en tiempo real.</p></details>
+  <button class="bt share" id="sh" type="button">📲 Compartir la rifa con tus amigos</button>
+</section>
+
+<footer class="foot">Hecho con mucho cariño para Reina 🐱💗<br>¡Gracias por ayudarnos, de verdad!<br><a class="lk" id="lg">Soy la organizadora</a></footer>
 </div>
-<div class="card">
-<div class="leg"><span>Libre</span><span class="s">Tu elección</span><span class="a">Separado</span><span class="p">Pagado</span></div>
-<div class="g" id="app"></div>
-</div>
-<div class="card" id="buy">
-<div class="sel" id="sel">👆 Toca los números que quieras</div>
-<input id="nm" placeholder="Tu nombre" autocomplete="name" maxlength="40">
-<button class="bt" id="wa" disabled>Separar por WhatsApp 💬</button>
-<p class="tip">Se abre WhatsApp con tu mensaje listo. Cuando confirmemos tu pago, tu número se marca aquí.</p>
-</div>
-<div class="card" id="lc" style="display:none"><b>Lista (solo organizadora)</b><div class="list" id="ls"></div></div>
-<a class="lk" id="lg">Soy la organizadora</a>
-</div>
+
 <div class="m" id="md"><div id="mb"></div></div>
+<div class="toast" id="ts" role="status"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -82,18 +252,32 @@ var firebaseConfig = {
   projectId: "rifa-2a0fb",
   appId: "1:580121149756:web:1bb2153ed65896a9f65e39"
 };
-// ====== 2) TU WHATSAPP Y PRECIO ======
+// ====== 2) PERSONALIZA AQUÍ ======
 var PHONE = "573114953805", PRICE = 5000, TOTAL = 100;
+var PHOTO = "";                                   // URL de una foto de Reina (opcional). Ej: "https://.../reina.jpg"
+var DRAW_TEXT = "por anunciar";                   // Fecha del sorteo. Ej: "20 de diciembre"
+var RULE = "El ganador se define con las últimas 2 cifras de una lotería. Te avisaremos cuál y cuándo, para que todo sea transparente.";
 // =================================================
 firebase.initializeApp(firebaseConfig);
 var db = firebase.database().ref("rifa"), auth = firebase.auth();
 var $ = function(i){return document.getElementById(i)};
 var fm = function(n){return "$" + n.toLocaleString("es-CO")};
-// Siempre usamos claves de 2 dígitos: "00", "01", ... "99"
-var pad = function(i){ return String(i).padStart(2, "0"); };
-var R = {}, sel = [], admin = false;
+var pad = function(i){ return String(i).padStart(2, "0"); };   // siempre "00".."99"
+var R = {}, sel = [], admin = false, loaded = false;
 
-db.on("value", function(s){ $("er").style.display = "none"; R = s.val() || {}; draw(); },
+// decoración
+(function(){
+  var f = $("fl"), s = "";
+  for (var i = 0; i < 12; i++) s += '<span style="left:' + (i*8.5 + Math.random()*4) + '%;animation-duration:' + (14 + Math.random()*14) + 's;animation-delay:-' + (Math.random()*20) + 's;font-size:' + (16 + Math.random()*16) + 'px">' + (i % 3 ? "🐾" : "💗") + '</span>';
+  f.innerHTML = s;
+  $("chipDraw").textContent = "📅 Sorteo: " + DRAW_TEXT;
+  $("ruleTxt").textContent = RULE;
+  if (PHOTO){ var im = document.createElement("img"); im.alt = "Reina"; im.src = PHOTO; im.onerror = function(){ im.remove(); $("av").textContent = "🐱"; }; $("av").textContent = ""; $("av").appendChild(im); }
+})();
+
+function toast(t){ var e = $("ts"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function(){ e.classList.remove("on"); }, 2600); }
+
+db.on("value", function(s){ $("er").style.display = "none"; R = s.val() || {}; loaded = true; draw(); },
   function(){ $("er").style.display = "block"; });
 auth.onAuthStateChanged(function(u){
   admin = !!u; $("root").className = "w" + (admin ? " adm" : "");
@@ -101,27 +285,40 @@ auth.onAuthStateChanged(function(u){
   draw();
 });
 
+function msgFor(pc){
+  if (pc >= 100) return "🎉 ¡Rifa completa! Gracias, gracias, gracias.";
+  if (pc >= 75) return "🔥 ¡Casi lo logramos! Quedan muy pocos números.";
+  if (pc >= 50) return "🚀 ¡Más de la mitad! Reina ya lo siente.";
+  if (pc >= 25) return "💪 ¡Muy buen ritmo, sigamos!";
+  if (pc > 0) return "🌱 ¡Ya empezamos! Cada número cuenta.";
+  return "¡Sé la primera persona en ayudar a Reina!";
+}
+
 function draw(){
   var g = $("app"); g.innerHTML = ""; var p = 0, r = 0;
-  // quitar de la selección los números que alguien más ya tomó
-  sel = sel.filter(function(k){ return !R[k]; }).sort();
+  sel = sel.filter(function(k){ return !R[k]; }).sort();   // quita lo que alguien más ya tomó
   for (var i = 0; i < TOTAL; i++) (function(k){
     var b = document.createElement("button"), e = R[k];
     b.className = "n"; b.textContent = k; b.type = "button";
     if (e){
       b.className += e.e === "p" ? " p" : " r";
+      b.title = e.e === "p" ? "Pagado" : "Separado";
       if (e.e === "p") p++; else r++;
       if (admin) b.onclick = function(){ adminModal(k); };
     } else {
+      b.title = "Libre";
       if (sel.indexOf(k) > -1) b.className += " s";
       b.onclick = function(){ admin ? adminModal(k) : toggle(k); };
     }
     g.appendChild(b);
   })(pad(i));
+  var pc = Math.round((p + r) * 100 / TOTAL);
   $("cP").textContent = p; $("cR").textContent = r; $("cL").textContent = TOTAL - p - r;
-  $("pb").style.width = ((p + r) * 100 / TOTAL) + "%";
-  $("money").textContent = "Recaudado: " + fm(p*PRICE) + " · Por cobrar: " + fm(r*PRICE);
-  $("sel").textContent = sel.length ? "Tus números: " + sel.join(", ") + " → " + fm(sel.length*PRICE) : "👆 Toca los números que quieras";
+  $("pb").style.width = Math.max(pc, loaded && pc > 0 ? 8 : 0) + "%";
+  $("pct").textContent = pc + "% de los números ya tienen dueño";
+  $("msg").textContent = msgFor(pc);
+  $("mP").textContent = fm(p*PRICE); $("mR").textContent = fm(r*PRICE);
+  $("sel").innerHTML = sel.length ? "Tus números: <b>" + sel.join(", ") + "</b> → " + fm(sel.length*PRICE) : "👆 Toca los números que quieras";
   $("wa").disabled = !sel.length;
   $("buy").style.display = admin ? "none" : "block";
   var L = Object.keys(R).sort(); $("ls").textContent = "";
@@ -134,11 +331,31 @@ function draw(){
 }
 function toggle(k){ var x = sel.indexOf(k); if (x > -1) sel.splice(x,1); else sel.push(k); draw(); }
 
+$("rnd").onclick = function(){
+  var libres = []; for (var i = 0; i < TOTAL; i++){ var k = pad(i); if (!R[k] && sel.indexOf(k) < 0) libres.push(k); }
+  if (!libres.length) return toast("No quedan números libres 😿");
+  var k = libres[Math.floor(Math.random()*libres.length)]; sel.push(k); draw(); toast("🍀 ¡Te tocó el " + k + "!");
+};
+$("onlyFree").onclick = function(){ var on = this.classList.toggle("on"); $("app").classList.toggle("hide", on); };
+
 $("wa").onclick = function(){
   if (!sel.length) return;
   var n = $("nm").value.trim();
-  var t = "¡Hola! 🐱 Quiero separar " + (sel.length > 1 ? "los números " : "el número ") + sel.join(", ") + " de la rifa solidaria." + (n ? " Mi nombre es " + n + "." : "") + " Total: " + fm(sel.length*PRICE);
+  var t = "¡Hola! 🐱 Quiero separar " + (sel.length > 1 ? "los números " : "el número ") + sel.join(", ") + " de la rifa solidaria por Reina." + (n ? " Mi nombre es " + n + "." : "") + " Total: " + fm(sel.length*PRICE);
   window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(t), "_blank");
+  toast("¡Gracias por ayudar a Reina! 💗");
+};
+
+$("sh").onclick = function(){
+  var d = {title: "Rifa solidaria por Reina 🐱", text: "Ayuda a Reina con su tratamiento veterinario y participa por Aguardiente Amarillo + set de 6 copas 💗", url: location.href};
+  if (navigator.share) navigator.share(d).catch(function(){});
+  else if (navigator.clipboard) navigator.clipboard.writeText(d.text + " " + d.url).then(function(){ toast("Enlace copiado 📋"); }, function(){ toast("Copia el enlace del navegador 🙂"); });
+  else toast("Copia el enlace del navegador 🙂");
+};
+
+$("cp").onclick = function(){
+  var t = Object.keys(R).sort().map(function(k){ return "#" + k + " - " + (R[k].nm || "sin nombre") + " - " + (R[k].e === "p" ? "pagado" : "separado"); }).join("\n");
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ toast("Lista copiada 📋"); }, function(){ toast("No se pudo copiar"); });
 };
 
 function closeM(){ $("md").classList.remove("on"); }
