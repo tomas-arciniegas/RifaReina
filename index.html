@@ -134,7 +134,7 @@ function adminModal(i){
   b.appendChild(mk("h2","","Número " + i));
   var inp = mk("input"); inp.placeholder = "Nombre del comprador"; inp.value = e ? e.nm || "" : ""; b.appendChild(inp);
   function set(st){
-    var ref = db.child(i);
+    var ref = db.child(String(i).padStart(2, "0"));
     (st ? ref.set({e: st, nm: inp.value.trim().slice(0,40)}) : ref.remove()).then(close).catch(function(){ alert("No se pudo guardar"); });
   }
   b.appendChild(mk("button","bt o","⏳ Marcar separado",function(){ set("r"); }));
